@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: STEM inline
+# key: stemi
+# --
+stem:[$0]

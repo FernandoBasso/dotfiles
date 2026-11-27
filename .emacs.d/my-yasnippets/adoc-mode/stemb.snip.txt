@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: STEM block
+# key: stemb
+# --
+[stem]
+++++
+$0
+++++

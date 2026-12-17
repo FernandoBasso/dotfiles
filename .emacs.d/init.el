@@ -404,23 +404,24 @@
 (use-package company
   :ensure t
   :config
-  (add-hook 'after-init-hoook 'global-company-mode))
+  ;; Disable automatic completion popup.
+  (setq company-idle-delay nil)
+  ;; Complete with TAB only when I want the suggestions popup.
+  (define-key company-mode-map (kbd "TAB") #'company-complete-common)
+  (add-hook 'after-init-hook 'global-company-mode))
 
-;;;;
-;; https://emacs-lsp.github.io/lsp-mode/
-;;
-(use-package lsp-mode
-  :ensure t
-  :init
-  (setq lsp-keymap-prefix "C-c l")
-  :hook
-  (lsp-mode . lsp-enable-which-key-integration)
-  ;;;;
-  ;; $ gem install ruby-lsp
-  ;;
-  (ruby-mode . lsp)
-  (typescript-mode . lsp)
-  :commands lsp)
+(when (not (my/emacs-simple?))
+  ;; https://emacs-lsp.github.io/lsp-mode/
+  (use-package lsp-mode
+    :ensure t
+    :init
+    (setq lsp-keymap-prefix "C-c l")
+    :hook
+    (lsp-mode . lsp-enable-which-key-integration)
+    ;; $ gem install ruby-lsp
+    (ruby-mode . lsp)
+    (typescript-mode . lsp)
+    :commands lsp))
 
 ;;;;
 ;; · https://github.com/emacsmirror/geiser

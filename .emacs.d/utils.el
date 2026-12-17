@@ -1,5 +1,9 @@
 ;; -*- lexical-binding: nil -*-
 
+;;; t if the env var EMACS_SIMPLE is 1, nil otherwise.
+(defun my/emacs-simple? ()
+  (string= (getenv "EMACS_SIMPLE") "1"))
+
 (defun my/insert-line-below ()
   "Creates a new line below the current line and moves point to the correct
 identation on that line. Point can be anywhere in the starting line,

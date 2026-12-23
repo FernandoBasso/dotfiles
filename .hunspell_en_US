@@ -67,3 +67,12 @@ colorschemes
 wmctrl
 emacs
 keymap
+Wacom
+vertico
+ido
+errtrace
+errexit
+RSpec
+IRB
+irb
+devsrc

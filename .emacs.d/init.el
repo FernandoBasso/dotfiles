@@ -140,10 +140,10 @@
 ;;;;
 ;; Eshell
 ;;
-(setq eshell-prompt-function (lambda () "\n$ "))
+(setq eshell-prompt-function (lambda () "\n𝛌 "))
 (add-hook 'eshell-mode-hook (lambda ()
                               (setq show-trailing-whitespace nil)))
-
+(global-set-key (kbd "C-x e") 'eshell)
 
 ;;;;
 ;; General, global keymaps.

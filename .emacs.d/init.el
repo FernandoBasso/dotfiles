@@ -192,7 +192,7 @@
 
 (add-to-list
   'package-archives
-  '("melpa" . "https://melpa.org"))
+  '("melpa" . "https://melpa.org/packages/"))
 
 (add-to-list
   'package-archives
